@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Space - Workspace Entry</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <!-- Login Section -->
+        <div id="login-section">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Please enter your workspace access tokens</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label>Workspace Email</label>
+                    <input type="email" id="login-email" placeholder="name@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Authenticate Entry</button>
+            </form>
+            <p style="margin-top:20px; font-size:14px; color:var(--text-secondary); text-align:center;">
+                New to the system? <span class="toggle-link" onclick="toggleAuth(false)">Create an environment</span>
+            </p>
+        </div>
+
+        <!-- Register Section -->
+        <div id="register-section" style="display: none;">
+            <h2>Initialize Account</h2>
+            <p class="subtitle">Set up your cloud development identity</p>
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" placeholder="alex_dev" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" placeholder="alex@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Min. 8 characters" required>
+                </div>
+                <button type="submit" class="btn-primary">Register Workspace</button>
+            </form>
+            <p style="margin-top:20px; font-size:14px; color:var(--text-secondary); text-align:center;">
+                Already verified? <span class="toggle-link" onclick="toggleAuth(true)">Return to session login</span>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>

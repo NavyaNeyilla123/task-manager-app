@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Dashboard - Task Hub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header>
+            <div>
+                <h2>Task Engine Control</h2>
+                <p style="color: var(--text-secondary); font-size:14px; margin-top:4px;">Logged in as: <strong id="user-display" style="color:var(--primary)">User</strong></p>
+            </div>
+            <button class="btn-logout" onclick="logout()">Terminate Session</button>
+        </header>
+
+        <section class="task-form-section">
+            <h3 id="form-heading-context">Create New Task Object</h3>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label>Task Specification / Title</label>
+                    <input type="text" id="task-title" placeholder="e.g., Integrate Supabase Schema Database Connections" required>
+                </div>
+                <div class="form-group">
+                    <label>Scope Description</label>
+                    <textarea id="task-desc" placeholder="Provide full context, endpoints, parameters, and structural notes..." rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Process Execution Status</label>
+                        <select id="task-status">
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Target Target Date</label>
+                        <input type="date" id="task-date">
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; margin-top:5px;">
+                    <button type="submit" id="form-submit-btn" class="btn-primary" style="width:auto; padding:12px 30px;">Commit Task</button>
+                    <button type="button" id="cancel-edit-btn" class="btn-secondary" style="display:none;" onclick="clearForm()">Abort Interception</button>
+                </div>
+            </form>
+        </section>
+
+        <hr style="margin: 40px 0; border: 0; border-top: 1px solid var(--panel-border);">
+
+        <section>
+            <h3>Live Environment Task Matrix</h3>
+            <div class="task-grid" id="task-container">
+                <!-- Task elements injected dynamically via standard DOM operations -->
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
